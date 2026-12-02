@@ -1,10 +1,11 @@
 {{ $src := "" }}
+{{ $palette := partial "palette.html" site }}
 {{ if eq .provider "bandcamp" }}
   {{ with .data.id }}
     {{ if not (findRE `^[0-9]+$` (string .)) }}{{ errorf "Bandcamp ID must be numeric" }}{{ else }}
       {{ $type := $.data.type | default "album" }}
       {{ if not (in (slice "album" "track") $type) }}{{ errorf "Bandcamp type must be album or track" }}{{ end }}
-      {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/%s=%s/size=large/bgcol=e5cee8/linkcol=333366/artwork=small/transparent=true/" $type (string .) }}
+      {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/%s=%s/size=large/bgcol=%s/linkcol=%s/artwork=small/transparent=true/" $type (string .) (strings.TrimPrefix "#" $palette.background) (strings.TrimPrefix "#" $palette.text) }}
     {{ end }}
   {{ end }}
 {{ else if eq .provider "subvert" }}

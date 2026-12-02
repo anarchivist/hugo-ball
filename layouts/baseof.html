@@ -6,8 +6,7 @@
   <title>{{ if not .IsHome }}{{ .Title }} — {{ end }}{{ site.Title }}</title>
   <meta name="description" content="{{ .Description | default .Params.summary | default site.Params.description | plainify }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  {{ $css := resources.Get "scss/ball.scss" | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/ball.css") | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ partial "styles.html" . }}
   {{ range .AlternativeOutputFormats }}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
   {{ partial "schema.html" . }}
 </head>

@@ -1,6 +1,13 @@
-$ink: hsl(240, 33%, 30%);
-$paper: hsl(293, 36%, 86%);
-$wash: hsl(293, 36%, 93%);
+@use "hugo:vars" as palette;
+
+:root {
+  --ball-text: #{palette.$text};
+  --ball-background: #{palette.$background};
+  --ball-surface: #{palette.$surface};
+}
+$ink: var(--ball-text);
+$paper: var(--ball-background);
+$wash: var(--ball-surface);
 $line: 2px solid $ink;
 * { box-sizing: border-box; }
 html { color: $ink; background: $paper; font-family: Arial, Helvetica, sans-serif; }

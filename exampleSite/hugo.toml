@@ -3,6 +3,8 @@ locale = "en-US"
 title = "Hugo Ball"
 timeZone = "America/Los_Angeles"
 [params]
+# Optional files under assets/, loaded after theme CSS in this order:
+# customStylesheets = ["css/custom.css", "scss/overrides.scss"]
 description = "An example portfolio exploring Hugo Ball, Dada, and sound poetry."
 footer = "Sound / objects / shared spaces"
 [module]
@@ -33,3 +35,9 @@ weight = 2
 # "items": sections with previews; "links": headings and links; "none": intro only.
 [params.home]
 sections = "items"
+
+# Optional palette overrides (defaults shown):
+# [params.colors]
+# text = "#333366"
+# background = "#e5cee8"
+# surface = "#f2e7f4"

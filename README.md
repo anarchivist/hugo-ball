@@ -59,6 +59,30 @@ sections = "none"
 
 Choose `"items"` (the default) for sections with item previews, `"links"` for section headings and links without items, or `"none"` for just the home introduction. Individual pages can override this with YAML `home.sections`. Navigation and section index pages stay available.
 
+## Colors and custom styles
+
+Set the palette in `hugo.toml` (shown with the existing defaults):
+
+```toml
+[params.colors]
+text = "#333366"
+background = "#e5cee8"
+surface = "#f2e7f4"
+```
+
+`text` also controls borders and focus outlines; `surface` colors panels such as the portrait and player containers. Each value is a six-digit hex color. Omit any key to keep its default. Bandcamp players use the configured text and background colors.
+
+To load a user stylesheet after the theme CSS, create `assets/css/custom.css` and configure:
+
+```toml
+[params]
+customStylesheets = ["css/custom.css"]
+```
+
+Paths are relative to `assets/`, and files load in list order. CSS, SCSS, and Sass are supported; Sass is compiled with Hugo’s Dart Sass pipeline. Files are minified and fingerprinted. Missing files, unsupported paths, and invalid palette values fail the build.
+
+CSS can use or override `--ball-text`, `--ball-background`, and `--ball-surface`. See [styling documentation](docs/styling.md) for examples and scope.
+
 ## Authoring
 
 ```sh
@@ -68,7 +92,7 @@ hugo new content events/my-performance/index.md
 
 Archetypes start as drafts. Remove `draft: true` when ready. Use page bundles for cover and gallery images. Add galleries with `{{< gallery match="images/*.jpg" >}}` in the Markdown body and image descriptions in `.meta` sidecars. Keep metadata shared by home, section, and detail views in frontmatter.
 
-Customize colors and typography by overriding `assets/scss/ball.scss` in the consuming site. Template overrides follow Hugo's current `layouts/`, `_partials/`, and `_shortcodes/` conventions. Raw HTML in Markdown is unnecessary and remains disabled.
+Use the palette settings and custom stylesheets for color and typography changes. A full `assets/scss/ball.scss` override is also supported for larger redesigns. Template overrides follow Hugo's current `layouts/`, `_partials/`, and `_shortcodes/` conventions. Raw HTML in Markdown is unnecessary and remains disabled.
 
 ## Rebuild demonstration artwork
 
@@ -81,6 +105,7 @@ hugo --source exampleSite --destination /tmp/ball-public --panicOnWarning
 python3 scripts/check-output.py /tmp/ball-public
 python3 scripts/check-schema.py
 python3 scripts/check-home-variants.py
+python3 scripts/check-styles.py
 ```
 
 The output check verifies local links and image files, required sections, and shared event/album metadata. It does not replace browser or assistive technology testing.

@@ -1,0 +1,23 @@
+{{- $palette := partial "palette.html" site -}}
+{{- $css := resources.Get "scss/ball.scss" | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/ball.css" "vars" $palette) | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- range site.Params.customStylesheets -}}
+  {{- $file := printf "%v" . -}}
+  {{- if or (strings.Contains $file "..") (not (findRE `^[A-Za-z0-9][A-Za-z0-9_./-]*\.(css|scss|sass)$` $file)) -}}
+    {{- errorf "Invalid custom stylesheet path %q; use a relative CSS or Sass file under assets/" $file -}}
+  {{- else -}}
+    {{- with resources.Get $file -}}
+      {{- $custom := . -}}
+      {{- $target := printf "css/custom/%s.css" (crypto.SHA256 $file) -}}
+      {{- if in (slice ".scss" ".sass") (path.Ext $file) -}}
+        {{- $custom = $custom | css.Sass (dict "transpiler" "dartsass" "targetPath" $target "vars" $palette) -}}
+      {{- else -}}
+        {{- $custom = resources.Copy $target $custom -}}
+      {{- end -}}
+      {{- $custom = $custom | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $custom.RelPermalink }}" integrity="{{ $custom.Data.Integrity }}">
+    {{- else -}}
+      {{- errorf "Custom stylesheet %q was not found under assets/" $file -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

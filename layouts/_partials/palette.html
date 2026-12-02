@@ -1,0 +1,11 @@
+{{- $palette := dict "text" "#333366" "background" "#e5cee8" "surface" "#f2e7f4" -}}
+{{- range $name, $value := .Params.colors -}}
+  {{- if not (isset $palette $name) -}}
+    {{- errorf "Unknown params.colors key %q; use text, background, or surface" $name -}}
+  {{- else if not (findRE `^#[0-9A-Fa-f]{6}$` (printf "%v" $value)) -}}
+    {{- errorf "params.colors.%s must be a six-digit hex color such as #333366" $name -}}
+  {{- else -}}
+    {{- $palette = merge $palette (dict $name (lower $value)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $palette -}}
