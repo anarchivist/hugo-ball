@@ -70,11 +70,11 @@ The next line belongs to the same paragraph.
 
 ### Task list
 
-These checkboxes are a static record, rather than an interactive form.
+These labeled checkboxes are a static record, rather than an interactive form. The theme’s task shortcode associates each checkbox with its description.
 
-- [x] Make a recording
-- [x] Write listening notes
-- [ ] Return to the same place
+- {{< task checked=true >}}Make a recording{{< /task >}}
+- {{< task checked=true >}}Write listening notes{{< /task >}}
+- {{< task >}}Return to the same place{{< /task >}}
 
 ### Definition list
 

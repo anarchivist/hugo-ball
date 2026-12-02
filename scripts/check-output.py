@@ -10,8 +10,20 @@ class Check(HTMLParser):
     def __init__(self, page):
         super().__init__()
         self.page = page
+        self.heading_level = 0
+        self.label_depth = 0
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            level = int(tag[1])
+            if level > self.heading_level + 1:
+                errors.append(f'{self.page}: heading jumps from h{self.heading_level} to {tag}')
+            self.heading_level = level
+        if tag == 'label':
+            self.label_depth += 1
+        if tag == 'input' and attrs.get('type') == 'checkbox' and not self.label_depth:
+            if not any(attrs.get(name) for name in ('aria-label', 'aria-labelledby')):
+                errors.append(f'{self.page}: checkbox has no associated label')
         if tag == 'img' and 'alt' not in attrs:
             errors.append(f'{self.page}: image missing alt')
         for key in (['href'] if tag in ('a', 'link') else ['src'] if tag in ('img', 'script') else []):
@@ -22,6 +34,10 @@ class Check(HTMLParser):
             target = root / unquote(url.path).lstrip('/') if url.path.startswith('/') else self.page.parent / unquote(url.path)
             if not target.exists():
                 errors.append(f'{self.page}: missing {value}')
+    def handle_endtag(self, tag):
+        if tag == 'label':
+            self.label_depth -= 1
+
 for page in root.rglob('*.html'):
     Check(page).feed(page.read_text())
 for section in ('projects', 'albums', 'works', 'events'):

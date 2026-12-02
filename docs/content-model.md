@@ -216,3 +216,15 @@ home:
 ```
 
 Precedence is page frontmatter, then site configuration, then `items`. Invalid values fail the build. The original home and artist-home variant use the same setting. Hero content (including the artist portrait and brief bio), main navigation, footer, and full section indexes are unaffected. As before, only sections with an existing `_index.md` are included.
+
+
+## Accessible task items
+
+For static task checkboxes, use the theme’s `task` shortcode within a Markdown list. It wraps each disabled checkbox and its description in a label, so the relationship is available to assistive technology:
+
+```go-html-template
+- {{< task checked=true >}}Make a recording{{< /task >}}
+- {{< task >}}Return to the same place{{< /task >}}
+```
+
+`checked=true` marks a completed item. Labels are plain text. These are read-only status examples, not interactive form controls. The default Goldmark task-list syntax does not associate its checkbox with the neighboring text; the typography specimen uses the labeled shortcode instead.

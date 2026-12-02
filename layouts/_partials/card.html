@@ -1,6 +1,10 @@
+{{ $heading := .headingLevel | default 3 }}
+{{ $page := .page }}
+{{ with $page }}
 <article class="card">
-  {{ with .Params.cover }}<a class="art-link" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "image.html" (dict "page" $ "image" . "decorative" true) }}</a>{{ else }}<div class="placeholder" aria-hidden="true">{{ .Section | strings.FirstUpper }}<span>↗</span></div>{{ end }}
+  {{ with .Params.cover }}<a class="art-link" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "image.html" (dict "page" $page "image" . "decorative" true) }}</a>{{ else }}<div class="placeholder" aria-hidden="true">{{ .Section | strings.FirstUpper }}<span>↗</span></div>{{ end }}
   <div class="card-meta"><span>{{ .Params.kind | default .Section }}</span><span>{{ .Params.year | default (.Date.Format "2006") }}</span></div>
-  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ printf `<h%d class="card-title">` $heading | safeHTML }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ printf `</h%d>` $heading | safeHTML }}
   {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
 </article>
+{{ end }}

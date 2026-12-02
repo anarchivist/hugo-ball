@@ -1,0 +1,1 @@
+<label class="task"><input type="checkbox" disabled{{ if eq (.Get "checked") true }} checked{{ end }}> <span>{{ .Inner | strings.TrimSpace }}</span></label>

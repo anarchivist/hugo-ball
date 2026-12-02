@@ -1,5 +1,5 @@
 {{ define "main" }}
 <header class="page-heading"><p class="eyebrow">{{ site.Title }} / Index</p><h1>{{ .Title }}</h1><div class="prose">{{ .Content }}</div></header>
-{{ if eq .Section "events" }}{{ partial "events.html" (dict "pages" .RegularPages "limit" 0) }}{{ else }}
-<div class="grid section-grid">{{ range .RegularPages.ByWeight }}{{ partial "card.html" . }}{{ else }}<p>New work coming soon.</p>{{ end }}</div>{{ end }}
+{{ if eq .Section "events" }}{{ partial "events.html" (dict "pages" .RegularPages "limit" 0 "headingLevel" 2) }}{{ else }}
+<div class="grid section-grid">{{ range .RegularPages.ByWeight }}{{ partial "card.html" (dict "page" . "headingLevel" 2) }}{{ else }}<p>New work coming soon.</p>{{ end }}</div>{{ end }}
 {{ end }}

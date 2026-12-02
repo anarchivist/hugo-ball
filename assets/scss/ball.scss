@@ -28,14 +28,14 @@ h3 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -.03em; }
 .index-section { border-bottom: $line; }
 .section-heading { padding: 1.6rem 3%; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: $line; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.card { min-width: 0; padding: 1.5rem; border-right: $line; &:nth-child(3n) { border-right: 0; } p { line-height: 1.5; } h3 { margin: .7rem 0; } }
+.card { min-width: 0; padding: 1.5rem; border-right: $line; &:nth-child(3n) { border-right: 0; } p { line-height: 1.5; } .card-title { font-size: 1.55rem; line-height: 1.15; letter-spacing: -.03em; margin: .7rem 0; } }
 .section-grid .card { border-bottom: $line; }
 .card img, .placeholder { width: 100%; aspect-ratio: 1; object-fit: cover; border: $line; }
 .art-link { display: block; }
 .placeholder { background: $ink; color: $paper; padding: 1rem; font-size: 2rem; display: flex; justify-content: space-between; align-items: end; }
 .card-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; text-transform: uppercase; }
-.event-group { padding: 1rem 3% 2rem; h3 { font-family: ui-monospace, monospace; font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; } }
-.event-row { display: grid; grid-template-columns: 10rem 1fr auto; gap: 1.5rem; padding: 1.5rem 0; border-top: $line; align-items: baseline; h4 { font-size: clamp(1.3rem, 2.5vw, 2.4rem); margin: 0; letter-spacing: -.04em; } p { margin-bottom: 0; } }
+.event-group { padding: 1rem 3% 2rem; .event-group-title { font-family: ui-monospace, monospace; font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; } }
+.event-row { display: grid; grid-template-columns: 10rem 1fr auto; gap: 1.5rem; padding: 1.5rem 0; border-top: $line; align-items: baseline; .event-title { font-size: clamp(1.3rem, 2.5vw, 2.4rem); margin: 0; letter-spacing: -.04em; } p { margin-bottom: 0; } }
 .lede { font-size: 1.5rem; max-width: 55ch; }
 .detail { display: grid; grid-template-columns: 1fr 3fr; }
 .metadata { padding: 2rem; border-right: $line; dt { text-transform: uppercase; margin-top: 1.5rem; } dd { margin: .4rem 0 0; line-height: 1.5; } }
@@ -73,3 +73,8 @@ img { max-width: 100%; height: auto; }
  .artist-portrait { border-left: 0; border-top: $line; padding: 1.5rem; }
  .portrait-image { max-height: 70vh; object-fit: contain; }
 }
+
+// Keep code and its highlight background together within the reading column.
+.prose pre { max-width: 100%; overflow-x: auto; padding: 1rem; }
+.task { display: inline-flex; align-items: baseline; gap: .5rem; }
+.task input { margin: 0; flex-shrink: 0; }
