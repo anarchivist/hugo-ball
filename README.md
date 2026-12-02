@@ -1,8 +1,8 @@
 # Ball
 
-A standalone Hugo module for musician and artist portfolios. Deep indigo and pale lavender, large typography, exposed borders, and a compact index of projects, albums, works, and events. No Hugo Blox, Tailwind, or external fonts. Optional galleries use the JavaScript supplied by the `mfg92/hugo-shortcode-gallery` Hugo module.
+A standalone Hugo theme for musician and artist portfolios. Deep indigo and pale lavender, large typography, exposed borders, and a compact index of projects, albums, works, and events. Optional galleries use the JavaScript supplied by the `mfg92/hugo-shortcode-gallery` Hugo module.
 
-Requires Hugo ≥ 0.160.0, Go for Hugo Modules, and **Dart Sass** on `PATH`. Sass is compiled with Hugo's `css.Sass` pipeline. Install the Dart Sass executable (not the old Ruby Sass gem).
+Requires Hugo ≥ 0.160.0, Go for Hugo Modules, and **Dart Sass** on `PATH`. Sass is compiled with Hugo's `css.Sass` pipeline.
 
 ## Preview
 
@@ -14,7 +14,7 @@ hugo server --source exampleSite
 
 The demo opens with the artist portrait and brief biography at `/`. It includes `/about/`, `/bio/`, and `/text-home/` (the previous text-led home, linked from the artist home). Navigation also links to `/gallery/` (a four-image gallery with captions and a lightbox) and `/typography/` (headings, inline text, lists, quotations, code, tables, images, and footnotes).
 
-The demo's `go.mod` resolves the theme locally. The demo uses Hugo Ball’s name and a public-domain historical portrait alongside Wikipedia-based historical examples, clearly labeled fictional event programs, and original geometric artwork. See [asset credits](docs/asset-credits.md) for the portrait and text sources. No content or assets were migrated from `imprecision`.
+The demo's `go.mod` resolves the theme locally. The demo uses Hugo Ball’s name and a public-domain historical portrait alongside Wikipedia-based historical examples, clearly labeled fictional event programs, and original geometric artwork. See [asset credits](docs/asset-credits.md) for the portrait and text sources.
 
 ## Use in another site
 
@@ -27,7 +27,7 @@ title = "Artist name"
 timeZone = "America/Los_Angeles"
 
 [[module.imports]]
-path = "github.com/anarchivist/ball"
+path = "github.com/anarchivist/hugo-ball"
 
 [params]
 description = "Sound, art, and performance."
