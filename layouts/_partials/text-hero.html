@@ -1,0 +1,5 @@
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow">{{ .Params.eyebrow | default "Artist / musician / experimenter" }}</p>
+  <h1 id="hero-title">{{ .Title }}</h1>
+  <div class="hero-bottom"><div class="prose">{{ .Content }}</div><p class="stamp">{{ .Params.location | default "Sound, space & everything between." }}</p></div>
+</section>

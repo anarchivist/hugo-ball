@@ -1,0 +1,21 @@
+{{ $mode := "items" }}
+{{ $siteHome := site.Params.home | default dict }}
+{{ $pageHome := .Params.home | default dict }}
+{{ if isset $siteHome "sections" }}{{ $mode = $siteHome.sections }}{{ end }}
+{{ if isset $pageHome "sections" }}{{ $mode = $pageHome.sections }}{{ end }}
+{{ if not (in (slice "items" "links" "none") $mode) }}
+  {{ errorf "home.sections must be items, links, or none on %s" .Path }}
+{{ end }}
+{{ if ne $mode "none" }}
+{{ range slice "projects" "albums" "works" "events" }}
+  {{ with site.GetPage . }}
+  <section class="index-section" aria-labelledby="section-{{ .Section }}">
+    <div class="section-heading"><h2 id="section-{{ .Section }}">{{ .Title }}</h2><a href="{{ .RelPermalink }}">View all <span aria-hidden="true">↗</span></a></div>
+    {{ if eq $mode "items" }}
+    {{ if eq .Section "events" }}{{ partial "events.html" (dict "pages" .RegularPages "limit" 4) }}
+    {{ else }}<div class="grid">{{ range first 3 (.RegularPages.ByWeight) }}{{ partial "card.html" . }}{{ else }}<p>New work coming soon.</p>{{ end }}</div>{{ end }}
+    {{ end }}
+  </section>
+  {{ end }}
+{{ end }}
+{{ end }}

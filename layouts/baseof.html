@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default `en` }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} — {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default .Params.summary | default site.Params.description | plainify }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ $css := resources.Get "scss/ball.scss" | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/ball.css") | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ range .AlternativeOutputFormats }}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+  {{ partial "schema.html" . }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}<span aria-hidden="true"> ↗</span></a>
+    <nav aria-label="Main navigation"><ul>
+      {{ range slice "projects" "albums" "works" "events" }}
+        {{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}"{{ if or (eq $.RelPermalink .RelPermalink) ($.IsDescendant .) }} aria-current="{{ if eq $.RelPermalink .RelPermalink }}page{{ else }}true{{ end }}"{{ end }}>{{ .LinkTitle }}</a></li>{{ end }}
+      {{ end }}
+      {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+    </ul></nav>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="footer"><p>{{ site.Params.footer | default "Independent sound / art / action" }}</p><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a><p>© {{ now.Year }}</p></footer>
+</body>
+</html>

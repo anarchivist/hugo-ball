@@ -1,0 +1,14 @@
+<section class="artist-hero" aria-labelledby="artist-title">
+  <div class="artist-intro">
+    <p class="eyebrow">{{ .Params.eyebrow | default "Artist / musician / experimenter" }}</p>
+    <h1 id="artist-title">{{ .Title }}</h1>
+    <div class="prose artist-bio">{{ .Content }}</div>
+    {{ with .Params.location }}<p class="eyebrow">{{ . }}</p>{{ end }}
+  </div>
+  {{ with .Params.portrait }}
+  <figure class="artist-portrait">
+    {{ partial "image.html" (dict "page" $ "image" . "class" "portrait-image" "loading" "eager") }}
+    {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{ else }}{{ errorf "Artist home variant requires portrait.src and portrait.alt on %s" .Path }}{{ end }}
+</section>

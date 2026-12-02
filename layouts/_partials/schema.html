@@ -1,0 +1,49 @@
+{{- /* Serialize data rather than interpolating author text into a script. */ -}}
+{{- if and .IsPage (in (slice "projects" "albums" "works" "events") .Section) -}}
+  {{- $types := dict "projects" "CreativeWork" "albums" "MusicAlbum" "works" "CreativeWork" "events" "Event" -}}
+  {{- $allowed := dict "projects" (slice "CreativeWork") "albums" (slice "MusicAlbum") "works" (slice "CreativeWork" "VisualArtwork" "MusicComposition") "events" (slice "Event" "MusicEvent" "ExhibitionEvent" "TheaterEvent" "DanceEvent" "Festival") -}}
+  {{- $options := .Params.schema | default dict -}}
+  {{- $type := $options.type | default (index $types .Section) -}}
+  {{- if not (in (index $allowed .Section) $type) -}}{{- errorf "Unsupported schema.type %q for %s" $type .Path -}}{{- end -}}
+  {{- $data := dict "@context" "https://schema.org" "@type" $type "@id" (printf "%s#entity" .Permalink) "url" .Permalink "name" .Title "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) -}}
+  {{- with (.Description | default .Params.summary) -}}{{- $data = merge $data (dict "description" (. | plainify)) -}}{{- end -}}
+  {{- with .Params.cover -}}
+    {{- with $.Resources.GetMatch .src -}}{{- $data = merge $data (dict "image" .Permalink) -}}{{- end -}}
+  {{- end -}}
+  {{- $artistType := $options.artist_type | default "Person" -}}
+  {{- if not (in (slice "Person" "MusicGroup") $artistType) -}}{{- errorf "schema.artist_type must be Person or MusicGroup on %s" .Path -}}{{- end -}}
+  {{- $artists := slice -}}
+  {{- range .Params.artists -}}{{- $artists = $artists | append (dict "@type" $artistType "name" .) -}}{{- end -}}
+  {{- if eq .Section "events" -}}
+    {{- with .Params.event -}}
+      {{- with .start -}}{{- $data = merge $data (dict "startDate" ((time.AsTime .).Format "2006-01-02T15:04:05Z07:00")) -}}{{- end -}}
+      {{- with .end -}}{{- $data = merge $data (dict "endDate" ((time.AsTime .).Format "2006-01-02T15:04:05Z07:00")) -}}{{- end -}}
+      {{- with .venue -}}
+        {{- $place := dict "@type" "Place" "name" . -}}
+        {{- with $.Params.event.location -}}{{- $place = merge $place (dict "address" .) -}}{{- end -}}
+        {{- $data = merge $data (dict "location" $place) -}}
+      {{- end -}}
+      {{- $statuses := dict "confirmed" "EventScheduled" "scheduled" "EventScheduled" "cancelled" "EventCancelled" "canceled" "EventCancelled" "postponed" "EventPostponed" "rescheduled" "EventRescheduled" -}}
+      {{- with .status -}}{{- with index $statuses (lower .) -}}{{- $data = merge $data (dict "eventStatus" (printf "https://schema.org/%s" .)) -}}{{- end -}}{{- end -}}
+    {{- end -}}
+    {{- with $artists -}}{{- $data = merge $data (dict "performer" .) -}}{{- end -}}
+  {{- else -}}
+    {{- with .Params.year -}}{{- $data = merge $data (dict "dateCreated" (string .)) -}}{{- end -}}
+    {{- if eq .Section "albums" -}}
+      {{- with .Params.release -}}
+        {{- with .artist -}}{{- $artists = slice (dict "@type" $artistType "name" .) -}}{{- end -}}
+        {{- with .catalog -}}{{- $data = merge $data (dict "identifier" .) -}}{{- end -}}
+      {{- end -}}
+      {{- with $artists -}}{{- $data = merge $data (dict "byArtist" .) -}}{{- end -}}
+      {{- with .Params.tracklist -}}
+        {{- $tracks := slice -}}
+        {{- range $i, $name := . -}}{{- $tracks = $tracks | append (dict "@type" "ListItem" "position" (add $i 1) "item" (dict "@type" "MusicRecording" "name" $name)) -}}{{- end -}}
+        {{- $data = merge $data (dict "numTracks" (len .) "track" (dict "@type" "ItemList" "numberOfItems" (len .) "itemListElement" $tracks)) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- with $artists -}}{{- $data = merge $data (dict "creator" .) -}}{{- end -}}
+      {{- if eq $type "VisualArtwork" -}}{{- with .Params.medium -}}{{- $data = merge $data (dict "artMedium" .) -}}{{- end -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- end -}}

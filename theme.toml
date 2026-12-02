@@ -1,0 +1,7 @@
+name = "Ball"
+license = "MIT"
+description = "An indigo and lavender portfolio for sound, art, and performance."
+min_version = "0.160.0"
+tags = ["portfolio", "music", "art", "brutalism", "responsive"]
+[author]
+name = "Ball contributors"

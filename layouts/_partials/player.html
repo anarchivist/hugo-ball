@@ -1,0 +1,18 @@
+{{ $src := "" }}
+{{ if eq .provider "bandcamp" }}
+  {{ with .data.id }}
+    {{ if not (findRE `^[0-9]+$` (string .)) }}{{ errorf "Bandcamp ID must be numeric" }}{{ else }}
+      {{ $type := $.data.type | default "album" }}
+      {{ if not (in (slice "album" "track") $type) }}{{ errorf "Bandcamp type must be album or track" }}{{ end }}
+      {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/%s=%s/size=large/bgcol=e5cee8/linkcol=333366/artwork=small/transparent=true/" $type (string .) }}
+    {{ end }}
+  {{ end }}
+{{ else if eq .provider "subvert" }}
+  {{ with .data.embed_url }}
+    {{ if not (findRE `^https://([a-z0-9-]+\.)?subvert\.fm/[^\s<>"#]*$` .) }}{{ errorf "Subvert embed_url must be an HTTPS subvert.fm URL from its embed code" }}{{ else }}{{ $src = . }}{{ end }}
+  {{ end }}
+{{ end }}
+<section class="player"><h2>Listen on {{ .provider | strings.FirstUpper }}</h2>
+{{ with $src }}<iframe src="{{ . }}" title="{{ $.title }} — {{ $.provider }} player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>{{ end }}
+{{ with .data.buy }}<p><a href="{{ . }}">Open on {{ $.provider | strings.FirstUpper }} ↗</a></p>{{ end }}
+</section>

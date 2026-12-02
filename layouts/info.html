@@ -1,0 +1,6 @@
+{{ define "main" }}
+<article>
+  <header class="page-heading"><p class="eyebrow">{{ .Params.eyebrow | default site.Title }}</p><h1>{{ .Title }}</h1>{{ with .Params.subtitle }}<p class="lede">{{ . }}</p>{{ end }}</header>
+  <div class="body-content info-content"><div class="prose">{{ .Content }}</div></div>
+</article>
+{{ end }}

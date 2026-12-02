@@ -1,0 +1,1 @@
+{{ define "main" }}<header class="page-heading"><p class="eyebrow">Index</p><h1>{{ .Title }}</h1></header><div class="grid section-grid">{{ range .Pages }}{{ partial "card.html" . }}{{ end }}</div>{{ end }}

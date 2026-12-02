@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article>
+<header class="page-heading"><p class="eyebrow"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> / {{ .Params.kind | default "Selected work" }}</p><h1>{{ .Title }}</h1>{{ with .Params.subtitle }}<p class="lede">{{ . }}</p>{{ end }}</header>
+<div class="detail">
+<aside class="metadata" aria-label="Details">{{ partial "metadata.html" . }}</aside>
+<div class="body-content">
+{{ with .Params.cover }}{{ partial "image.html" (dict "page" $ "image" . "class" "cover") }}{{ end }}
+<div class="prose">{{ .Content }}</div>
+{{ partial "players.html" . }}
+{{ with .Params.tracklist }}<section><h2>Tracklist</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
+{{ with .Params.credits }}<section><h2>Credits</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></section>{{ end }}
+{{ with .Params.related }}<section><h2>Related</h2><ul>{{ range . }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ else }}{{ errorf "Related page not found: %s" . }}{{ end }}{{ end }}</ul></section>{{ end }}
+</div></div>
+</article>
+{{ end }}

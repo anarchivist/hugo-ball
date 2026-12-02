@@ -1,0 +1,2 @@
+{{ with .Params.bandcamp }}{{ partial "player.html" (dict "provider" "bandcamp" "data" . "title" $.Title) }}{{ end }}
+{{ with .Params.subvert }}{{ partial "player.html" (dict "provider" "subvert" "data" . "title" $.Title) }}{{ end }}

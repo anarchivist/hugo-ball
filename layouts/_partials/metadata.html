@@ -1,0 +1,19 @@
+<dl>
+{{ with .Params.year }}<dt>Year</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .Params.medium }}<dt>Medium</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .Params.artists }}<dt>Artists</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+{{ with .Params.release }}
+{{ with .artist }}<dt>Artist</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .catalog }}<dt>Catalog</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .label }}<dt>Label</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .format }}<dt>Format</dt><dd>{{ delimit . " / " }}</dd>{{ end }}
+{{ end }}
+{{ with .Params.event }}
+<dt>When</dt><dd>{{ time.Format "2 January 2006, 15:04 MST" (time.AsTime .start) }}{{ with .end }} – {{ time.Format "2 January 2006, 15:04 MST" (time.AsTime .) }}{{ end }}</dd>
+{{ with .status }}<dt>Status</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .venue }}<dt>Venue</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .location }}<dt>Location</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .access }}<dt>Access</dt><dd>{{ . }}</dd>{{ end }}
+{{ end }}
+</dl>
+{{ range .Params.links }}<p><a href="{{ .url }}">{{ .label }} ↗</a></p>{{ end }}

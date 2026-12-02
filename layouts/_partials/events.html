@@ -1,0 +1,15 @@
+{{ $pages := .pages.ByParam "event.start" }}
+{{ $upcoming := slice }}{{ $past := slice }}
+{{ range $pages }}
+  {{ if not .Params.event.start }}{{ errorf "Event %s requires event.start" .Path }}{{ else }}
+    {{ $end := time.AsTime (.Params.event.end | default .Params.event.start) }}
+    {{ if ge $end now }}{{ $upcoming = $upcoming | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ range slice (dict "title" "Upcoming & ongoing" "pages" $upcoming) (dict "title" "Past events" "pages" ($past.Reverse)) }}
+<section class="event-group"><h3>{{ .title }}</h3>
+{{ $items := .pages }}{{ if gt $.limit 0 }}{{ $items = first $.limit $items }}{{ end }}
+{{ range $items }}
+<article class="event-row"><time datetime="{{ .Params.event.start }}">{{ time.Format "02 Jan 2006" (time.AsTime .Params.event.start) }}</time><div><h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4><p>{{ .Params.event.venue }}{{ with .Params.event.location }} / {{ . }}{{ end }}</p></div><span>{{ .Params.event.status | default (.Params.kind | default "Event") }}</span></article>
+{{ else }}<p class="empty">{{ if eq .title "Past events" }}No past events yet.{{ else }}No upcoming dates announced.{{ end }}</p>{{ end }}
+</section>{{ end }}

@@ -1,0 +1,7 @@
+{{ $src := .image.src }}
+{{ if or (not $src) (strings.Contains $src "..") (not (findRE `^[A-Za-z0-9][A-Za-z0-9_./-]*$` $src)) }}{{ errorf "Invalid bundle image path %q on %s" $src .page.Path }}{{ end }}
+{{ $image := .page.Resources.GetMatch $src }}
+{{ if not $image }}{{ errorf "Missing bundle image %q on %s" $src .page.Path }}{{ else }}
+{{ if and (not .decorative) (not .image.alt) }}{{ errorf "Image %q needs alt text on %s" $src .page.Path }}{{ end }}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $image.RelPermalink }}" alt="{{ if not .decorative }}{{ .image.alt }}{{ end }}" loading="{{ .loading | default `lazy` }}" decoding="async"{{ if ne $image.MediaType.SubType "svg" }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}>
+{{ end }}
